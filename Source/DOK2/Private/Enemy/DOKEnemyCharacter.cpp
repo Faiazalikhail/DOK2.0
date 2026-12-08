@@ -8,6 +8,7 @@
 #include "Engine/DamageEvents.h"
 #include "Kismet/GameplayStatics.h"
 #include "HUD/DOKGameHUD.h"
+#include "DOKAudioManagerComponent.h"
 
 // Sets default values
 ADOKEnemyCharacter::ADOKEnemyCharacter()
@@ -47,6 +48,29 @@ void ADOKEnemyCharacter::BeginPlay()
 	{
 		AnimInstance->OnMontageBlendingOut.AddDynamic(this, &ADOKEnemyCharacter::OnMontageBlendingOut);
 	}
+
+	ScheduleGroan();
+}
+
+void ADOKEnemyCharacter::ScheduleGroan()
+{
+	GetWorldTimerManager().SetTimer(GroanHandle, this, &ADOKEnemyCharacter::Groan, FMath::FRandRange(GroanIntervalMin, GroanIntervalMax), false);
+}
+
+void ADOKEnemyCharacter::Groan()
+{
+	if (HealthComponent->IsDead()) return;
+
+	PlayEnemySound(GroanSound);
+	ScheduleGroan();
+}
+
+void ADOKEnemyCharacter::PlayEnemySound(FName Id, float VolumeScale) const
+{
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->PlayAtLocation(Id, GetActorLocation(), VolumeScale);
+	}
 }
 
 float ADOKEnemyCharacter::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
@@ -56,11 +80,13 @@ float ADOKEnemyCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Dam
 	if (HealthComponent->IsDead()) return Applied;
 
 	LastHitBone = NAME_None;
+	FVector HitLocation = GetActorLocation();
 	if (DamageEvent.IsOfType(FPointDamageEvent::ClassID))
 	{
 		const FPointDamageEvent& PointDamage = static_cast<const FPointDamageEvent&>(DamageEvent);
 		LastHitBone = PointDamage.HitInfo.BoneName;
 		LastHitDirection = PointDamage.ShotDirection;
+		HitLocation = PointDamage.HitInfo.ImpactPoint;
 	}
 
 	const FString Bone = LastHitBone.ToString().ToLower();
@@ -76,6 +102,18 @@ float ADOKEnemyCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Dam
 	}
 
 	HealthComponent->ApplyHealthChange(-DamageAmount);
+
+	if (bHeadshot)
+	{
+		if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+		{
+			Audio->PlayAtLocation(TEXT("ImpactHeadshot"), HitLocation);
+		}
+	}
+	else if (!HealthComponent->IsDead())
+	{
+		PlayEnemySound(GroanSound, 1.3f);
+	}
 
 	// Hit feedback on the shooter's screen
 	if (APlayerController* PC = Cast<APlayerController>(EventInstigator))
@@ -107,6 +145,12 @@ void ADOKEnemyCharacter::OnPlayerSpotted()
 	bChasing = true;
 	GetCharacterMovement()->MaxWalkSpeed = ChaseSpeed;
 
+	PlayEnemySound(SpotSound);
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->SetInCombat(this, true);
+	}
+
 	if(!bIsCrawling)
 	{
 		PlayEnemyMontage(DetectMontage);
@@ -116,6 +160,11 @@ void ADOKEnemyCharacter::OnPlayerSpotted()
 void ADOKEnemyCharacter::OnPlayerLost()
 {
 	bChasing = false;
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->SetInCombat(this, false);
+	}
 
 	if (!GetCurrentMontage())
 	{
@@ -167,6 +216,13 @@ void ADOKEnemyCharacter::HandleDied()
 {
 	GetCharacterMovement()->DisableMovement();
 	DetachFromControllerPendingDestroy();
+
+	GetWorldTimerManager().ClearTimer(GroanHandle);
+	PlayEnemySound(DeathSound);
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->SetInCombat(this, false);
+	}
 	GetCapsuleComponent()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	GetMesh()->SetCollisionProfileName(TEXT("Ragdoll"));

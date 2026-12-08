@@ -12,6 +12,8 @@ class DOK2_API ADOKZombieFemale : public ADOKEnemyCharacter
 	GENERATED_BODY()
 
 public:
+	ADOKZombieFemale();
+
 	virtual void OnPlayerSpotted() override;
 
 protected:

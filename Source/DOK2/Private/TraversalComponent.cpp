@@ -24,7 +24,7 @@ void UTraversalComponent::BeginPlay()
 bool UTraversalComponent::TryTraverse()
 {
 	if (bIsTraversing || !Character) return false;
-	if (Character->GetCharacterMovement()->IsFalling()) return false;
+	//if (Character->GetCharacterMovement()->IsFalling()) return false;
 
 	const float HalfHeight = Character->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	const float Radius = Character->GetCapsuleComponent()->GetScaledCapsuleRadius();

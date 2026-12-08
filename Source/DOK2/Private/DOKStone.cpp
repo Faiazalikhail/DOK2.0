@@ -5,6 +5,7 @@
 #include "Components/SphereComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "DOKAudioManagerComponent.h"
 
 // Sets default values
 ADOKStone::ADOKStone()
@@ -69,6 +70,15 @@ void ADOKStone::OnHitCalled(UPrimitiveComponent* HitComponent, AActor* OtherActo
 	bHasHit = true;
 
 	if (!OtherActor || OtherActor == GetInstigator()) return;
+
+	// Zombies make their own hit sounds
+	if (!Cast<APawn>(OtherActor))
+	{
+		if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+		{
+			Audio->PlayAtLocation(TEXT("StoneImpact"), Hit.ImpactPoint);
+		}
+	}
 
 	UGameplayStatics::ApplyPointDamage(OtherActor, Damage, -Hit.ImpactNormal, Hit, GetInstigatorController(), this, UDamageType::StaticClass());
 

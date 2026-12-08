@@ -16,6 +16,7 @@
 #include "HUD/DOKGameHUD.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "DOKAudioManagerComponent.h"
 
 ADOKCharacter::ADOKCharacter()
 {
@@ -229,6 +230,38 @@ void ADOKCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	UpdatePouch();
 	UpdateCamera(DeltaSeconds);
+	UpdateFootsteps(DeltaSeconds);
+}
+
+void ADOKCharacter::UpdateFootsteps(float DeltaSeconds)
+{
+	if (!GetCharacterMovement()->IsMovingOnGround())
+	{
+		StepDistance = 0.0f;
+		return;
+	}
+
+	StepDistance += GetVelocity().Size2D() * DeltaSeconds;
+	if (StepDistance >= FootstepStride)
+	{
+		StepDistance = 0.0f;
+		PlayFootstep(bIsCrouched ? CrouchFootstepVolume : 1.0f);
+	}
+}
+
+void ADOKCharacter::PlayFootstep(float VolumeScale)
+{
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		const FVector Feet = GetActorLocation() - FVector(0.0f, 0.0f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+		Audio->PlayAtLocation(TEXT("Footstep"), Feet, VolumeScale);
+	}
+}
+
+void ADOKCharacter::Landed(const FHitResult& Hit)
+{
+	Super::Landed(Hit);
+	PlayFootstep(1.5f);
 }
 
 // Update the slingshot pouch position based on the character's hand position and the band also streches with the draw progress
@@ -277,6 +310,14 @@ float ADOKCharacter::TakeDamage(float DamageAmount, FDamageEvent const& DamageEv
 
 	HealthComponent->ApplyHealthChange(-Applied);
 
+	if (!HealthComponent->IsDead())
+	{
+		if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+		{
+			Audio->Play(TEXT("PlayerHurt"));
+		}
+	}
+
 	APlayerController* PC = Cast<APlayerController>(GetController());
 	if (ADOKGameHUD* HUD = PC ? PC->GetHUD<ADOKGameHUD>() : nullptr)
 	{
@@ -293,6 +334,12 @@ void ADOKCharacter::HandleDied()
 
 	GetMesh()->SetCollisionProfileName(TEXT("Ragdoll"));
 	GetMesh()->SetSimulatePhysics(true);
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->Play(TEXT("PlayerDeath"));
+		Audio->PlayMusic(NAME_None);
+	}
 
 	GetWorldTimerManager().SetTimer(RestartHandle, this, &ADOKCharacter::RestartLevel, RestartDelay, false);
 }
@@ -324,6 +371,12 @@ void ADOKCharacter::UseItem()
 
 		HealthComponent->ApplyHealthChange(DressingHeal);
 		ItemCounts[Index]--;
+
+		if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+		{
+			Audio->Play(TEXT("Heal"));
+		}
+
 		UpdateItemHUD();
 		return;
 	}
@@ -343,6 +396,14 @@ void ADOKCharacter::ReleaseItem()
 
 void ADOKCharacter::RefillItem(EDOKItem Item)
 {
+	if (ItemCounts[static_cast<int32>(Item)] < MaxItemCount)
+	{
+		if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+		{
+			Audio->Play(TEXT("Pickup"));
+		}
+	}
+
 	ItemCounts[static_cast<int32>(Item)] = MaxItemCount;
 	UpdateItemHUD();
 }

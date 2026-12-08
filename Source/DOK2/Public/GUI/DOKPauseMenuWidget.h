@@ -36,4 +36,7 @@ protected:
 
 	UFUNCTION()
 	void OnQuitClicked();
+
+	UFUNCTION()
+	void PlayClickSound();
 };

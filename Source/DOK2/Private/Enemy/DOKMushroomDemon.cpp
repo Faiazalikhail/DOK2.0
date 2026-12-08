@@ -5,6 +5,7 @@
 #include "Components/HealthComponent.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
+#include "DOKAudioManagerComponent.h"
 
 ADOKMushroomDemon::ADOKMushroomDemon()
 {
@@ -13,11 +14,17 @@ ADOKMushroomDemon::ADOKMushroomDemon()
 	PatrolSpeed = 90.0f;
 	ChaseSpeed = 300.0f;
 	AttackDamage = 35.0f;
+
+	GroanSound = TEXT("DemonGroan");
+	SpotSound = TEXT("DemonRoar");
+	DeathSound = TEXT("DemonDeath");
 }
 
 void ADOKMushroomDemon::DealAttackDamage()
 {
 	if (HealthComponent->IsDead()) return;
+
+	PlayEnemySound(TEXT("DemonSlam"));
 
 	ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
 	if (!IsPlayerInReach(Player, SlamRadius)) return;

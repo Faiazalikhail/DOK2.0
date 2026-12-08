@@ -7,6 +7,7 @@
 #include "SlingshotComponent.generated.h"
 
 class ADOKStone;
+class UAudioComponent;
 
 UENUM(BlueprintType)
 enum class ESlingshotState : uint8	
@@ -94,5 +95,7 @@ private:
 	FTimerHandle ReloadHandle;
 
 	void FinishReload();
+
+	TWeakObjectPtr<UAudioComponent> DrawSound;
 
 };

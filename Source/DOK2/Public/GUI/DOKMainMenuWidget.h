@@ -72,5 +72,6 @@ protected:
 	UFUNCTION()
 	void OnItemsClicked();
 
-
+	UFUNCTION()
+	void PlayClickSound();
 };

@@ -2,10 +2,16 @@
 
 
 #include "HUD/DOKMenuHUD.h"
+#include "DOKAudioManagerComponent.h"
 
 void ADOKMenuHUD::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->PlayMusic(TEXT("MusicMenu"));
+	}
 
 	SpawnMainMenuWidget();
 }

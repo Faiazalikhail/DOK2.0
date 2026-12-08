@@ -8,6 +8,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
+#include "Components/AudioComponent.h"
+#include "DOKAudioManagerComponent.h"
 
 // Sets default values for this component's properties
 USlingshotComponent::USlingshotComponent()
@@ -85,6 +87,11 @@ void USlingshotComponent::StartDraw()
 	DrawProgress = 0.0f;
 	SetComponentTickEnabled(true);
 	SetState(ESlingshotState::Drawing);
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		DrawSound = Audio->Play(TEXT("SlingDraw"));
+	}
 }
 
 void USlingshotComponent::Release()
@@ -95,6 +102,11 @@ void USlingshotComponent::Release()
 	}
 
 	Fire();
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->Play(TEXT("SlingRelease"));
+	}
 
 	StopDrawing();
 	SetState(ESlingshotState::Realoading);
@@ -115,6 +127,12 @@ void USlingshotComponent::StopDrawing()
 	DrawTime = 0.0f;
 	DrawProgress = 0.0f;
 	SetComponentTickEnabled(false);
+
+	if (DrawSound.IsValid())
+	{
+		DrawSound->Stop();
+	}
+	DrawSound = nullptr;
 }
 
 void USlingshotComponent::Fire()

@@ -86,11 +86,33 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Enemy|Animation")
 	TObjectPtr<UAnimMontage> HitReactMontage;
 
+	// Sound names from AudioDefinitions.json
+	UPROPERTY(EditDefaultsOnly, Category = "Enemy|Audio")
+	FName GroanSound = TEXT("ZombieGroanMale");
+
+	UPROPERTY(EditDefaultsOnly, Category = "Enemy|Audio")
+	FName SpotSound = TEXT("ZombieMaleSpot");
+
+	UPROPERTY(EditDefaultsOnly, Category = "Enemy|Audio")
+	FName DeathSound = TEXT("ZombieDeath");
+
+	UPROPERTY(EditDefaultsOnly, Category = "Enemy|Audio")
+	float GroanIntervalMin = 4.0f;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Enemy|Audio")
+	float GroanIntervalMax = 9.0f;
+
+	void PlayEnemySound(FName Id, float VolumeScale = 1.0f) const;
+
 private:
 	FName LastHitBone;
 	FVector LastHitDirection = FVector::ZeroVector;
 
 	FTimerHandle AttackHandle;
+	FTimerHandle GroanHandle;
+
+	void ScheduleGroan();
+	void Groan();
 
 	bool bChasing = false;
 

@@ -44,6 +44,7 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void NotifyControllerChanged() override;
+	virtual void Landed(const FHitResult& Hit) override;
 
 private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera", meta = (AllowPrivateAccess = "true"))
@@ -143,6 +144,18 @@ private:
 	EDOKItem SelectedItem = EDOKItem::Stone;
 
 	bool bWantsToSprint = false;
+
+	// A footstep sound plays every time the player has moved this far on the ground
+	UPROPERTY(EditDefaultsOnly, Category = "Audio")
+	float FootstepStride = 170.0f;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Audio")
+	float CrouchFootstepVolume = 0.35f;
+
+	float StepDistance = 0.0f;
+
+	void UpdateFootsteps(float DeltaSeconds);
+	void PlayFootstep(float VolumeScale);
 
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);

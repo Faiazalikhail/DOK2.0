@@ -5,6 +5,12 @@
 #include "Enemy/DOKEnemyAIController.h"
 #include "Kismet/GameplayStatics.h"
 
+ADOKZombieFemale::ADOKZombieFemale()
+{
+	GroanSound = TEXT("ZombieGroanFemale");
+	SpotSound = TEXT("ZombieScream");
+}
+
 void ADOKZombieFemale::OnPlayerSpotted()
 {
 	Super::OnPlayerSpotted();

@@ -3,6 +3,7 @@
 
 #include "HUD/DOKGameHUD.h"
 #include "SlingshotComponent.h"
+#include "DOKAudioManagerComponent.h"
 
 void ADOKGameHUD::BeginPlay()
 {
@@ -13,6 +14,11 @@ void ADOKGameHUD::BeginPlay()
 
 	PC->SetInputMode(FInputModeGameOnly());
 	PC->SetShowMouseCursor(false);
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->PlayAmbience(TEXT("AmbNightWind"));
+	}
 
 	if (GameHUDWidgetClass)
 	{
@@ -100,6 +106,11 @@ void ADOKGameHUD::ShowHitMarker(bool bHeadshot)
 {
 	HitMarkerEndTime = GetWorld()->GetTimeSeconds() + FeedbackTime;
 	bLastHitWasHeadshot = bHeadshot;
+
+	if (UDOKAudioManagerComponent* Audio = UDOKAudioManagerComponent::Get(this))
+	{
+		Audio->Play(TEXT("UIHitMarker"), bHeadshot ? 1.0f : 0.7f);
+	}
 }
 
 void ADOKGameHUD::ShowDamage()

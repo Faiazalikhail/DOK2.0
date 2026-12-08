@@ -4,10 +4,22 @@
 #include "GameFramework/GameModeBase.h"
 #include "DOKGameMode.generated.h"
 
+class UDOKAudioManagerComponent;
+
 UCLASS()
 class DOK2_API ADOKGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
-protected: virtual void BeginPlay() override;
+
+public:
+	ADOKGameMode();
+
+	UDOKAudioManagerComponent* GetAudio() const { return Audio; }
+
+protected: 
+	virtual void BeginPlay() override;
+
+	UPROPERTY(VisibleAnywhere, Category = "Audio")
+	TObjectPtr<UDOKAudioManagerComponent> Audio;
 	
 };

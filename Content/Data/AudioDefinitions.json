@@ -1,0 +1,260 @@
+{
+  "UIClick": {
+    "Files": [
+      "UI_Click"
+    ],
+    "Category": "UI",
+    "Volume": 0.8,
+    "Is3D": false
+  },
+  "UIHitMarker": {
+    "Files": [
+      "UI_HitMarker"
+    ],
+    "Category": "UI",
+    "Volume": 0.6,
+    "PitchMin": 0.95,
+    "PitchMax": 1.05,
+    "Is3D": false
+  },
+  "Footstep": {
+    "Files": [
+      "SFX_Footstep_01",
+      "SFX_Footstep_02",
+      "SFX_Footstep_03",
+      "SFX_Footstep_04"
+    ],
+    "Category": "SFX",
+    "Volume": 0.5,
+    "PitchMin": 0.9,
+    "PitchMax": 1.1,
+    "Is3D": true,
+    "MinDistance": 400,
+    "MaxDistance": 1500
+  },
+  "StoneImpact": {
+    "Files": [
+      "SFX_Footstep_01",
+      "SFX_Footstep_02",
+      "SFX_Footstep_03",
+      "SFX_Footstep_04"
+    ],
+    "Category": "SFX",
+    "Volume": 0.6,
+    "PitchMin": 1.4,
+    "PitchMax": 1.7,
+    "Is3D": true,
+    "MinDistance": 200,
+    "MaxDistance": 1500
+  },
+  "SlingDraw": {
+    "Files": [
+      "SFX_Sling_Draw"
+    ],
+    "Category": "SFX",
+    "Volume": 0.7,
+    "Is3D": false
+  },
+  "SlingRelease": {
+    "Files": [
+      "SFX_Sling_Release_01",
+      "SFX_Sling_Release_02",
+      "SFX_Sling_Release_03"
+    ],
+    "Category": "SFX",
+    "Volume": 0.9,
+    "PitchMin": 0.95,
+    "PitchMax": 1.05,
+    "Is3D": false
+  },
+  "ImpactHeadshot": {
+    "Files": [
+      "SFX_Impact_Headshot"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "PitchMin": 0.95,
+    "PitchMax": 1.05,
+    "Is3D": true,
+    "MinDistance": 300,
+    "MaxDistance": 2500
+  },
+  "PlayerHurt": {
+    "Files": [
+      "SFX_Player_Hurt_01",
+      "SFX_Player_Hurt_02",
+      "SFX_Player_Hurt_03"
+    ],
+    "Category": "SFX",
+    "Volume": 0.8,
+    "PitchMin": 0.95,
+    "PitchMax": 1.05,
+    "Is3D": false
+  },
+  "PlayerDeath": {
+    "Files": [
+      "SFX_Player_Death"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "Is3D": false
+  },
+  "Heal": {
+    "Files": [
+      "SFX_Heal"
+    ],
+    "Category": "SFX",
+    "Volume": 0.8,
+    "Is3D": false
+  },
+  "Pickup": {
+    "Files": [
+      "SFX_Pickup"
+    ],
+    "Category": "SFX",
+    "Volume": 0.8,
+    "Is3D": false
+  },
+  "ZombieGroanFemale": {
+    "Files": [
+      "SFX_Zombie_Groan_01",
+      "SFX_Zombie_Groan_02",
+      "SFX_Zombie_Groan_03"
+    ],
+    "Category": "SFX",
+    "Volume": 0.7,
+    "PitchMin": 1.15,
+    "PitchMax": 1.3,
+    "Is3D": true,
+    "MinDistance": 300,
+    "MaxDistance": 2500
+  },
+  "ZombieGroanMale": {
+    "Files": [
+      "SFX_Zombie_Groan_01",
+      "SFX_Zombie_Groan_02",
+      "SFX_Zombie_Groan_03"
+    ],
+    "Category": "SFX",
+    "Volume": 0.7,
+    "PitchMin": 0.85,
+    "PitchMax": 1.0,
+    "Is3D": true,
+    "MinDistance": 300,
+    "MaxDistance": 2500
+  },
+  "DemonGroan": {
+    "Files": [
+      "SFX_Zombie_Groan_01",
+      "SFX_Zombie_Groan_02",
+      "SFX_Zombie_Groan_03"
+    ],
+    "Category": "SFX",
+    "Volume": 0.9,
+    "PitchMin": 0.55,
+    "PitchMax": 0.65,
+    "Is3D": true,
+    "MinDistance": 400,
+    "MaxDistance": 3000
+  },
+  "ZombieScream": {
+    "Files": [
+      "SFX_ZF_Scream"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "PitchMin": 0.95,
+    "PitchMax": 1.05,
+    "Is3D": true,
+    "MinDistance": 500,
+    "MaxDistance": 4000
+  },
+  "ZombieMaleSpot": {
+    "Files": [
+      "SFX_Zombie_Groan_01",
+      "SFX_Zombie_Groan_02",
+      "SFX_Zombie_Groan_03"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "PitchMin": 0.75,
+    "PitchMax": 0.8,
+    "Is3D": true,
+    "MinDistance": 400,
+    "MaxDistance": 3000
+  },
+  "DemonRoar": {
+    "Files": [
+      "SFX_Zombie_Groan_01",
+      "SFX_Zombie_Groan_02",
+      "SFX_Zombie_Groan_03"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "PitchMin": 0.45,
+    "PitchMax": 0.5,
+    "Is3D": true,
+    "MinDistance": 500,
+    "MaxDistance": 4000
+  },
+  "DemonSlam": {
+    "Files": [
+      "SFX_Demon_Slam"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "PitchMin": 0.95,
+    "PitchMax": 1.05,
+    "Is3D": true,
+    "MinDistance": 500,
+    "MaxDistance": 3500
+  },
+  "ZombieDeath": {
+    "Files": [
+      "SFX_Zombie_Death"
+    ],
+    "Category": "SFX",
+    "Volume": 0.9,
+    "PitchMin": 0.9,
+    "PitchMax": 1.1,
+    "Is3D": true,
+    "MinDistance": 300,
+    "MaxDistance": 2500
+  },
+  "DemonDeath": {
+    "Files": [
+      "SFX_Zombie_Death"
+    ],
+    "Category": "SFX",
+    "Volume": 1.0,
+    "PitchMin": 0.55,
+    "PitchMax": 0.6,
+    "Is3D": true,
+    "MinDistance": 400,
+    "MaxDistance": 3000
+  },
+  "MusicMenu": {
+    "Files": [
+      "MUS_MainMenu"
+    ],
+    "Category": "Music",
+    "Volume": 0.6,
+    "Is3D": false
+  },
+  "MusicCombat": {
+    "Files": [
+      "MUS_Combat"
+    ],
+    "Category": "Music",
+    "Volume": 0.45,
+    "Is3D": false
+  },
+  "AmbNightWind": {
+    "Files": [
+      "AMB_Night_Wind"
+    ],
+    "Category": "Ambience",
+    "Volume": 0.35,
+    "Is3D": false
+  }
+}
